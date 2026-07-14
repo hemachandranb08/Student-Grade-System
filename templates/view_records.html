@@ -1,0 +1,242 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Records{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <!-- Header -->
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold text-primary mb-1">
+                <i class="bi bi-people-fill"></i>
+                Student Records
+            </h2>
+
+            <p class="text-muted mb-0">
+                View and manage all student grade records.
+            </p>
+
+        </div>
+
+        <a href="{% url 'add_student' %}" class="btn btn-primary mt-3 mt-md-0">
+            <i class="bi bi-person-plus-fill"></i>
+            Add Student
+        </a>
+
+    </div>
+
+    <!-- Search -->
+
+    <div class="card shadow-sm border-0 rounded-4 mb-4">
+
+        <div class="card-body">
+
+            <form method="GET">
+
+                <div class="input-group">
+
+                    <span class="input-group-text bg-white">
+                        <i class="bi bi-search"></i>
+                    </span>
+
+                    <input
+                        type="text"
+                        name="q"
+                        class="form-control"
+                        placeholder="Search student by name..."
+                        value="{{ query|default:'' }}">
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-search"></i>
+                        Search
+                    </button>
+
+                    {% if query %}
+                    <a href="{% url 'view_records' %}" class="btn btn-outline-secondary">
+                        <i class="bi bi-x-circle"></i>
+                        Clear
+                    </a>
+                    {% endif %}
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Table -->
+
+    <div class="card shadow-lg border-0 rounded-4">
+
+        <div class="card-header bg-primary text-white py-3">
+
+            <h5 class="mb-0">
+                <i class="bi bi-table"></i>
+                Student Grade List
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>M1</th>
+                            <th>M2</th>
+                            <th>M3</th>
+                            <th>Average</th>
+                            <th>Grade</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for student in students %}
+
+                    <tr>
+
+                        <td>{{ forloop.counter }}</td>
+
+                        <td class="fw-semibold">
+                            <i class="bi bi-person-circle text-primary"></i>
+                            {{ student.name }}
+                        </td>
+
+                        <td>{{ student.mark1 }}</td>
+                        <td>{{ student.mark2 }}</td>
+                        <td>{{ student.mark3 }}</td>
+
+                        <td>
+                            <span class="fw-bold text-success">
+                                {{ student.average|floatformat:2 }}
+                            </span>
+                        </td>
+
+                        <td>
+
+                            {% if student.grade == "A+" %}
+                                <span class="badge bg-success px-3 py-2">A+</span>
+
+                            {% elif student.grade == "A" %}
+                                <span class="badge bg-primary px-3 py-2">A</span>
+
+                            {% elif student.grade == "B" %}
+                                <span class="badge bg-info text-dark px-3 py-2">B</span>
+
+                            {% elif student.grade == "C" %}
+                                <span class="badge bg-warning text-dark px-3 py-2">C</span>
+
+                            {% elif student.grade == "D" %}
+                                <span class="badge bg-secondary px-3 py-2">D</span>
+
+                            {% else %}
+                                <span class="badge bg-danger px-3 py-2">F</span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td class="text-center">
+
+                            <a href="{% url 'edit_student' student.id %}"
+                               class="btn btn-outline-warning btn-sm me-1">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+
+                            <a href="{% url 'delete_student' student.id %}"
+                               class="btn btn-outline-danger btn-sm"
+                               onclick="return confirm('Delete this student?');">
+                                <i class="bi bi-trash-fill"></i>
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="8" class="text-center py-5">
+
+                            <i class="bi bi-emoji-frown display-3 text-secondary"></i>
+
+                            <h4 class="mt-3">
+
+                                {% if query %}
+                                    No student found for "{{ query }}"
+                                {% else %}
+                                    No Student Records Found
+                                {% endif %}
+
+                            </h4>
+
+                            <p class="text-muted">
+
+                                {% if query %}
+                                    Try searching with another name.
+                                {% else %}
+                                    Add your first student to get started.
+                                {% endif %}
+
+                            </p>
+
+                            <a href="{% url 'add_student' %}"
+                               class="btn btn-primary">
+
+                                <i class="bi bi-person-plus-fill"></i>
+                                Add Student
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Footer Buttons -->
+
+    <div class="text-center mt-4">
+
+        <a href="{% url 'home' %}" class="btn btn-outline-secondary me-2">
+            <i class="bi bi-house-fill"></i>
+            Home
+        </a>
+
+        <a href="{% url 'add_student' %}" class="btn btn-primary">
+            <i class="bi bi-person-plus-fill"></i>
+            Add Student
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

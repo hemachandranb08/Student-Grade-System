@@ -1,0 +1,228 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="hero-section">
+
+    <div class="row align-items-center">
+
+        <div class="col-lg-7">
+
+           <span class="badge bg-light text-primary">
+    Academic Performance Portal
+</span>
+
+            <h1 class="display-4 fw-bold text-white">
+                Student Grade
+                <br>
+                Management System
+            </h1>
+
+            <p class="lead text-light mt-4">
+
+                Manage student records efficiently with automatic
+                average calculation, grade assignment, and record
+                management using Django.
+
+            </p>
+
+            <div class="mt-4">
+
+                <a href="{% url 'add_student' %}"
+                   class="btn btn-light btn-lg me-3 px-4">
+
+                    <i class="bi bi-person-plus-fill"></i>
+                    Add Student
+
+                </a>
+
+                <a href="{% url 'view_records' %}"
+                   class="btn btn-outline-light btn-lg px-4">
+
+                    <i class="bi bi-table"></i>
+                    View Records
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-5 text-center mt-5 mt-lg-0">
+
+            <i class="bi bi-mortarboard-fill hero-icon"></i>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FEATURES ================= -->
+
+<div class="row mt-5 g-4">
+
+    <div class="col-md-4">
+
+        <div class="feature-card text-center">
+
+            <div class="feature-icon bg-primary">
+
+                <i class="bi bi-person-plus-fill"></i>
+
+            </div>
+
+            <h4>Add Student</h4>
+
+            <p>
+
+                Store student information and marks quickly with a
+                simple and user-friendly interface.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="feature-card text-center">
+
+            <div class="feature-icon bg-success">
+
+                <i class="bi bi-bar-chart-fill"></i>
+
+            </div>
+
+            <h4>Auto Grade</h4>
+
+            <p>
+
+                Average marks and grades are calculated automatically
+                without manual work.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="feature-card text-center">
+
+            <div class="feature-icon bg-warning">
+
+                <i class="bi bi-table"></i>
+
+            </div>
+
+            <h4>Manage Records</h4>
+
+            <p>
+
+                View, edit and delete student records whenever required
+                with ease.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= DASHBOARD ================= -->
+
+<div class="row mt-5 g-4">
+
+    <div class="col-md-3">
+
+        <div class="dashboard-card">
+
+            <i class="bi bi-people-fill text-primary"></i>
+
+            <h3>Students</h3>
+
+            <p>Manage all student records.</p>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="dashboard-card">
+
+            <i class="bi bi-award-fill text-success"></i>
+
+            <h3>Grades</h3>
+
+            <p>Automatic grade calculation.</p>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="dashboard-card">
+
+            <i class="bi bi-graph-up-arrow text-warning"></i>
+
+            <h3>Performance</h3>
+
+            <p>Average mark analysis.</p>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="dashboard-card">
+
+            <i class="bi bi-shield-check text-danger"></i>
+
+            <h3>Reliable</h3>
+
+            <p>Built using Django Framework.</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= ABOUT ================= -->
+
+<div class="card border-0 shadow mt-5">
+
+    <div class="card-body p-5">
+
+        <h2 class="fw-bold text-primary mb-3">
+
+            Why Student Grade Management System?
+
+        </h2>
+
+        <p class="text-muted mb-0">
+
+            This project helps educational institutions manage student
+            academic records efficiently. It provides automatic average
+            calculation, grade assignment, record management, and a
+            responsive interface developed using Django, Bootstrap,
+            Python, and SQLite.
+
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

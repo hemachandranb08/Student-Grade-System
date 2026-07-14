@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Student{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center align-items-center">
+
+    <div class="col-lg-7 col-md-9">
+
+        <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+
+            <!-- Header -->
+
+            <div class="card-header bg-primary text-white text-center py-4">
+
+                <i class="bi bi-person-plus-fill display-5"></i>
+
+                <h2 class="fw-bold mt-2 mb-1">
+                    Add Student
+                </h2>
+
+                <p class="mb-0 opacity-75">
+                    Enter student details and marks
+                </p>
+
+            </div>
+
+            <!-- Body -->
+
+            <div class="card-body p-5">
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <div class="mb-4">
+
+                        <label class="form-label fw-semibold">
+
+                            <i class="bi bi-person-fill text-primary"></i>
+
+                            Student Name
+
+                        </label>
+
+                        {{ form.name }}
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-4 mb-4">
+
+                            <label class="form-label fw-semibold">
+
+                                <i class="bi bi-book-fill text-success"></i>
+
+                                Mark 1
+
+                            </label>
+
+                            {{ form.mark1 }}
+
+                        </div>
+
+                        <div class="col-md-4 mb-4">
+
+                            <label class="form-label fw-semibold">
+
+                                <i class="bi bi-book-fill text-warning"></i>
+
+                                Mark 2
+
+                            </label>
+
+                            {{ form.mark2 }}
+
+                        </div>
+
+                        <div class="col-md-4 mb-4">
+
+                            <label class="form-label fw-semibold">
+
+                                <i class="bi bi-book-fill text-danger"></i>
+
+                                Mark 3
+
+                            </label>
+
+                            {{ form.mark3 }}
+
+                        </div>
+
+                    </div>
+
+                    <div class="d-grid mt-4">
+
+                        <button type="submit" class="btn btn-primary btn-lg rounded-3">
+
+                            <i class="bi bi-floppy-fill"></i>
+
+                            Save Student
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- Footer -->
+
+            <div class="card-footer bg-light text-center py-3">
+
+                <a href="{% url 'view_records' %}"
+                   class="btn btn-outline-primary me-2">
+
+                    <i class="bi bi-table"></i>
+
+                    View Records
+
+                </a>
+
+                <a href="{% url 'home' %}"
+                   class="btn btn-outline-secondary">
+
+                    <i class="bi bi-house-fill"></i>
+
+                    Home
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
